@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance Futures Testnet | Premium Dashboard</title>
+    
+    <!-- Meta Descriptions and SEO -->
+    <meta name="description" content="A state-of-the-art Web Dashboard for Binance Futures Testnet Trading. Execute Market, Limit, and Stop_Limit orders securely.">
+    
+    <!-- Modern Typography: Google Fonts (Outfit) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation (Mockup structure for premium feel) -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🚀</div>
+                <h1>CryptoBot</h1>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="nav-item active">
+                    <span class="icon">📈</span> Trading Terminal
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">📋</span> Order History
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+            </nav>
+            
+            <div class="network-status" id="network-status">
+                <div class="status-indicator"></div>
+                <span>Checking Testnet...</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-nav">
+                <h2>Binance Futures <span class="badge">Testnet</span></h2>
+                <div class="user-profile">
+                    <div class="avatar">U</div>
+                    <span>Trader</span>
+                </div>
+            </header>
+            
+            <div class="dashboard-grid">
+                
+                <!-- Action Panel (Order placement) -->
+                <div class="glass-card order-panel">
+                    <div class="card-header">
+                        <h3>Place Order</h3>
+                        <p class="subtitle">Execute trades on the Testnet instantly</p>
+                    </div>
+                    
+                    <form id="order-form">
+                        
+                        <!-- Side Tabs (Buy / Sell) -->
+                        <div class="tab-group side-tabs" id="side-tabs">
+                            <button type="button" class="tab-btn buy-tab active" data-value="BUY">Long / Buy</button>
+                            <button type="button" class="tab-btn sell-tab" data-value="SELL">Short / Sell</button>
+                            <input type="hidden" id="order-side" value="BUY">
+                        </div>
+                        
+                        <!-- Order Type Tabs -->
+                        <div class="order-type-container">
+                            <label>Order Type</label>
+                            <div class="tab-group type-tabs" id="type-tabs">
+                                <button type="button" class="tab-btn active" data-value="MARKET">Market</button>
+                                <button type="button" class="tab-btn" data-value="LIMIT">Limit</button>
+                                <button type="button" class="tab-btn" data-value="STOP_LIMIT">Stop Limit</button>
+                                <input type="hidden" id="order-type" value="MARKET">
+                            </div>
+                        </div>
+
+                        <!-- Inputs -->
+                        <div class="input-group">
+                            <label for="symbol">Symbol</label>
+                            <div class="input-wrapper">
+                                <span class="prefix-icon">🪙</span>
+                                <input type="text" id="symbol" placeholder="e.g. BTCUSDT" value="BTCUSDT" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="quantity">Quantity</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="quantity" step="0.001" placeholder="0.01" required>
+                                <span class="suffix">Asset</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group dynamic-group" id="group-price" style="display: none;">
+                            <label for="price">Limit Price</label>
+                            <div class="input-wrapper">
+                                <span class="prefix-icon">$</span>
+                                <input type="number" id="price" step="0.01" placeholder="e.g. 60000.00">
+                                <span class="suffix">USDT</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group dynamic-group" id="group-stop-price" style="display: none;">
+                            <label for="stopPrice">Stop Price</label>
+                            <div class="input-wrapper">
+                                <span class="prefix-icon">$</span>
+                                <input type="number" id="stopPrice" step="0.01" placeholder="Trigger price...">
+                                <span class="suffix">USDT</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Action -->
+                        <div class="action-footer">
+                            <button type="submit" class="btn-primary buy-action" id="submit-btn" disabled>
+                                <span class="btn-text">Place BUY Order</span>
+                                <div class="loader-spinner" id="btn-loader" style="display: none;"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Result Panel -->
+                <div class="glass-card result-panel">
+                    <div class="card-header">
+                        <h3>Execution Log</h3>
+                        <p class="subtitle">Real-time status of your orders</p>
+                    </div>
+                    
+                    <div class="console-box" id="console-output">
+                        <div class="log-entry system">
+                            <span class="timestamp">[SYSTEM]</span>
+                            <span class="message">Waiting for API request...</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Formatted Result Table (hidden initially) -->
+                    <div class="result-display" id="result-display" style="display: none;">
+                        <div class="result-header">
+                            <div class="status-badge" id="res-badge">FILLED</div>
+                            <h4 id="res-id">Order #123456</h4>
+                        </div>
+                        
+                        <div class="result-grid">
+                            <div class="res-item">
+                                <span class="res-label">Symbol</span>
+                                <span class="res-val" id="res-symbol">BTCUSDT</span>
+                            </div>
+                            <div class="res-item">
+                                <span class="res-label">Side</span>
+                                <span class="res-val" id="res-side">BUY</span>
+                            </div>
+                            <div class="res-item">
+                                <span class="res-label">Type</span>
+                                <span class="res-val" id="res-type">MARKET</span>
+                            </div>
+                            <div class="res-item">
+                                <span class="res-label">Quantity</span>
+                                <span class="res-val" id="res-qty">0.0100</span>
+                            </div>
+                            <div class="res-item">
+                                <span class="res-label">Executed</span>
+                                <span class="res-val" id="res-exec">0.0100</span>
+                            </div>
+                            <div class="res-item">
+                                <span class="res-label">Avg/Limit Price</span>
+                                <span class="res-val" id="res-price">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JS Logic -->
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Trading Bot Dependencies
+python-binance==1.0.19
+requests>=2.28.0
+rich>=13.0.0
+pydantic>=2.0.0
