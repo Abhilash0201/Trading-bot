@@ -252,9 +252,7 @@ logs/
 - Testnet accounts need to be funded with test USDT
 - Use the testnet faucet or interface to add funds
 
-## 📄 License
 
-MIT License - For educational and evaluation purposes.
 
 ## 🤝 Evaluation Notes
 
